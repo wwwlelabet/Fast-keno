@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Fast Keno - LELA bet</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #16181c;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* 1. የላይኛው ባር (FAST | LELA bet Balance | ID | Sound | Menu) */
+    .top-header {
+      background-color: #1c1f24;
+      padding: 7px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #282c34;
+      z-index: 30;
+    }
+
+    .left-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fast-logo {
+      font-weight: 900;
+      font-size: 16px;
+      font-style: italic;
+      color: #22c55e;
+      letter-spacing: 0.4px;
+    }
+
+    .balance-box {
+      background: #121417;
+      border: 1px solid #2c313a;
+      padding: 3px 9px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #4ade80;
+    }
+
+    .id-label {
+      font-size: 11px;
+      color: #9ca3af;
+      font-weight: 600;
+    }
+
+    .header-icons {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .h-btn {
+      background: #252930;
+      border: 1px solid #323741;
+      color: #e5e7eb;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    /* 2. ሁለተኛው ረድፍ (Back | 00:50 Timer | 00 / 20) */
+    .sub-header {
+      background-color: #181a1f;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .back-btn {
+      background: #282c34;
+      border: 1px solid #383e48;
+      color: #ffffff;
+      padding: 5px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .timer-text {
+      font-family: monospace;
+      font-size: 21px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 1px;
+    }
+
+    .draw-progress {
+      font-size: 12px;
+      font-weight: 800;
+      color: #9ca3af;
+      background: #22262e;
+      padding: 4px 9px;
+      border-radius: 10px;
+      min-width: 58px;
+      text-align: center;
+    }
+
+    /* 3. የላይኛው የመረጃ እና ከመሃል ቡልቅ እያሉ የሚወጡ ኳሶች ክፍል */
+    .stage-container {
+      background: radial-gradient(circle at 50% 45%, #1d2b3a 0%, #15181d 100%);
+      padding: 8px 12px;
+      min-height: 106px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      border-bottom: 1px solid #242932;
+      overflow: hidden;
+    }
+
+    .center-water-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.32) 0%, rgba(14, 165, 233, 0.08) 55%, transparent 75%);
+      pointer-events: none;
+      display: none;
+    }
+
+    .stage-top-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 4px;
+      z-index: 2;
+    }
+
+    .badges-pair {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .b-80 {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #232730;
+      border: 1.5px solid #6b7280;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .b-10 {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #0ea5e9, #0369a1);
+      border: 1.5px solid #7dd3fc;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-help {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid #22c55e;
+      color: #4ade80;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .choose-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 2;
+      padding: 4px 0;
+    }
+
+    .green-1-ball {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #4ade80, #15803d);
+      border: 2px solid #bbf7d0;
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(34, 197, 94, 0.45);
+    }
+
+    .choose-texts h2 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .choose-texts p {
+      font-size: 12px;
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    /* እጣ ሲወጣ፡ ከመሃል ቡልቅ እያለ የሚወጣ ኳስ + የወጡ ኳሶች መስመር */
+    .draw-stage-active {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .center-pop-ball {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #38bdf8 0%, #1e293b 45%, #090d16 100%);
+      border: 2px solid #38bdf8;
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 18px rgba(56, 189, 248, 0.7),
+        inset 0 2px 6px rgba(186, 230, 253, 0.6);
+    }
+
+    .bulge-anim {
+      animation: bulgeFromCenter 0.42s cubic-bezier(0.175, 0.885, 0.32, 1.35);
+    }
+
+    @keyframes bulgeFromCenter {
+      0% {
+        transform: scale(0.05);
+        opacity: 0;
+      }
+      65% {
+        transform: scale(1.16);
+        opacity: 1;
+      }
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .drawn-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .mini-drawn-ball {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #38bdf8 0%, #1e293b 55%, #0b0f17 100%);
+      border: 1px solid #38bdf8;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: miniPop 0.25s ease-out;
+    }
+
+    @keyframes miniPop {
+      from { transform: scale(0.2); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* 4. ከ1 እስከ 80 የቁጥሮች ሰሌዳ */
+    .grid-section {
+      padding: 6px 8px;
+      background-color: #16181c;
+    }
+
+    .keno-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 3.5px;
+      width: 100%;
+    }
+
+    .k-cell {
+      aspect-ratio: 1 / 0.88;
+      background: linear-gradient(180deg, #2d3139 0%, #23262d 100%);
+      border: 1px solid #383d47;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #d1d5db;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.08s;
+    }
+
+    .k-cell:active {
+      transform: scale(0.92);
+    }
+
+    .hot-dot {
+      position: absolute;
+      top: 2.5px;
+      right: 2.5px;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background-color: #ef4444;
+    }
+
+    .cold-dot {
+      position: absolute;
+      top: 2.5px;
+      right: 2.5px;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background-color: #38bdf8;
+    }
+
+    /* የተመረጠ ቁጥር ብቻ አረንጓዴ */
+    .k-cell.selected {
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      border: 1px solid #86efac;
+      color: #ffffff;
+    }
+
+    /* በእጣ የወጣ ቁጥር ጥቁርና ውሃማ-ሰማያዊ */
+    .k-cell.drawn {
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.45) 0%, #141c27 65%, #0c1017 100%);
+      border: 1.5px solid #38bdf8;
+      color: #ffffff;
+      box-shadow: inset 0 2px 6px rgba(56, 189, 248, 0.5);
+    }
+
+    /* የተመረጠና በእጣ የወጣ */
+    .k-cell.selected.drawn {
+      background: linear-gradient(180deg, #22c55e 0%, #14532d 100%);
+      border: 1.5px solid #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(34, 197, 94, 0.7);
+    }
+
+    /* 5. የመወራረጃ ቁልፎች */
+    .bet-controls-area {
+      padding: 6px 8px;
+      background-color: #16181c;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .stake-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sq-btn {
+      background: #272b33;
+      border: 1px solid #363b46;
+      color: #ffffff;
+      height: 36px;
+      min-width: 38px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .stake-display {
+      flex: 1;
+      height: 36px;
+      background: #101215;
+      border: 1px solid #2c313a;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .bet-main-btn {
+      width: 100%;
+      height: 40px;
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      border: none;
+      border-radius: 6px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+
+    .bet-main-btn:disabled {
+      background: #2a3038;
+      color: #6b7280;
+      cursor: not-allowed;
+    }
+
+    /* 6. የታችኛው ታቦች እና የዩዘሮች Waiting ዝርዝር */
+    .bottom-tabs-bar {
+      display: flex;
+      background: #1c1f24;
+      border-top: 1px solid #2b303a;
+      border-bottom: 1px solid #2b303a;
+    }
+
+    .b-tab {
+      flex: 1;
+      padding: 7px 4px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #9ca3af;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+
+    .b-tab.active {
+      color: #4ade80;
+      border-bottom-color: #22c55e;
+    }
+
+    .sub-stats-strip {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 10px;
+      background: #14161a;
+      font-size: 11px;
+      color: #9ca3af;
+      border-bottom: 1px solid #22262e;
+    }
+
+    .sub-stats-strip span strong {
+      color: #4ade80;
+    }
+
+    .users-feed {
+      flex: 1;
+      overflow-y: auto;
+      padding: 6px 8px;
+      background: #121418;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .user-bet-card {
+      background: #1a1d23;
+      border: 1px solid #262b34;
+      border-radius: 6px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .user-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .user-balls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .u-ball {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      background: #2c313a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .u-ball.hit {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .user-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+    }
+
+    .u-stake {
+      color: #9ca3af;
+      font-weight: 700;
+    }
+
+    .u-waiting {
+      color: #f97316;
+      font-weight: 800;
+    }
+
+    .u-won {
+      color: #4ade80;
+      font-weight: 900;
+    }
+
+    /* ማስጠንቀቂያ (Toast / Modal) */
+    .notice-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .notice-box {
+      background: #1f232b;
+      border: 1px solid #353b48;
+      border-radius: 10px;
+      padding: 18px 20px;
+      width: 100%;
+      max-width: 310px;
+      text-align: center;
+      position: relative;
+    }
+
+    .notice-close {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: none;
+      border: none;
+      color: #9ca3af;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .notice-text {
+      font-size: 14px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. የላይኛው ባር -->
+  <div class="top-header">
+    <div class="left-brand">
+      <div class="fast-logo">FAST</div>
+      <div class="balance-box" id="balanceEl">0.00 ETB</div>
+    </div>
+    <div class="id-label" id="roundIdEl">ID: 891655213</div>
+    <div class="header-icons">
+      <button class="h-btn" id="soundBtn" onclick="toggleSound()">🔊</button>
+      <button class="h-btn" onclick="switchTab('stats')">☰</button>
+    </div>
+  </div>
+
+  <!-- 2. ሁለተኛው ረድፍ -->
+  <div class="sub-header">
+    <button class="back-btn" onclick="goBack()">← Back</button>
+    <div class="timer-text" id="timerEl">00:50</div>
+    <div class="draw-progress" id="drawCountEl">00 / 20</div>
+  </div>
+
+  <!-- 3. የመረጃ እና ከመሃል ቡልቅ እያሉ የሚወጡ ኳሶች ክፍል -->
+  <div class="stage-container">
+    <div class="center-water-glow" id="waterGlow"></div>
+
+    <div class="stage-top-meta">
+      <div class="badges-pair">
+        <div class="b-80">80</div>
+        <div class="b-10">10</div>
+      </div>
+      <div class="q-help" onclick="switchTab('stats')">?</div>
+    </div>
+
+    <div class="choose-box" id="chooseBox">
+      <div class="green-1-ball" id="selCountBall">0</div>
+      <div class="choose-texts">
+        <h2>Choose 10 numbers</h2>
+        <p>From 1 to 80</p>
+      </div>
+    </div>
+
+    <div class="draw-stage-active" id="drawStage">
+      <div class="center-pop-ball" id="centerBall">-</div>
+      <div class="drawn-strip" id="drawnStrip"></div>
+    </div>
+  </div>
+
+  <!-- 4. ከ1 እስከ 80 ሰሌዳ -->
+  <div class="grid-section">
+    <div class="keno-grid" id="kenoGrid"></div>
+  </div>
+
+  <!-- 5. መወራረጃ ቁልፎች -->
+  <div class="bet-controls-area">
+    <div class="stake-row">
+      <button class="sq-btn" onclick="adjustBet(-1)">-</button>
+      <div class="stake-display" id="stakeEl">2</div>
+      <button class="sq-btn" onclick="adjustBet(1)">+</button>
+      <button class="sq-btn" onclick="multiplyBet()">X2</button>
+      <button class="sq-btn" onclick="maxBet()">MAX</button>
+    </div>
+    <button class="bet-main-btn" id="betBtn" onclick="placeBet()">BET</button>
+  </div>
+
+  <!-- 6. የታችኛው ታቦች እና የዩዘሮች Waiting ዝርዝር -->
+  <div class="bottom-tabs-bar">
+    <div class="b-tab active" id="tab-game" onclick="switchTab('game')">▷ GAME</div>
+    <div class="b-tab" id="tab-history" onclick="switchTab('history')">🕒 HISTORY</div>
+    <div class="b-tab" id="tab-results" onclick="switchTab('results')">✓ RESULTS</div>
+    <div class="b-tab" id="tab-stats" onclick="switchTab('stats')">📊 STATS</div>
+  </div>
+
+  <div class="sub-stats-strip">
+    <span>All <strong id="allBetsCount">29183</strong></span>
+    <span>My Tickets <strong id="myTicketsCount">0</strong></span>
+    <span>My Bets <strong id="myBetsTotal">0</strong></span>
+  </div>
+
+  <div class="users-feed" id="feedContainer"></div>
+
+  <!-- የማስጠንቀቂያ መስኮት (INSUFFICIENT FUNDS ወዘተ) -->
+  <div class="notice-modal" id="noticeModal" onclick="closeNotice()">
+    <div class="notice-box" onclick="event.stopPropagation()">
+      <button class="notice-close" onclick="closeNotice()">×</button>
+      <div class="notice-text" id="noticeText">INSUFFICIENT FUNDS.</div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ከ LELA bet (https://yonikende-pixel.github.io/Lela.bet/) ጋር የተዋሃደ የባላንስ ሲስተም
+    // =========================================================================
+    const MAIN_SITE_URL = 'https://yonikende-pixel.github.io/Lela.bet/';
+    const BALANCE_KEYS = ['lela_balance', 'user_balance', 'balance', 'wallet_balance', 'lelaBetBalance'];
+
+    let balance = 0;
+
+    // ከ LELA bet localStorage እና URL query ባላንሱን ማንበብ
+    function readBalanceFromLelaBet() {
+      // 1. ከ URL parameter (ለምሳሌ ?balance=100) ከተላከ
+      const urlParams = new URLSearchParams(window.location.search);
+      const paramBal = urlParams.get('balance');
+      if (paramBal !== null && !isNaN(parseFloat(paramBal))) {
+        balance = parseFloat(paramBal);
+        return;
+      }
+
+      // 2. ከ LELA bet የተጋራ localStorage ውስጥ ባላንሱን መፈለግ
+      for (const key of BALANCE_KEYS) {
+        const val = localStorage.getItem(key);
+        if (val !== null && !isNaN(parseFloat(val))) {
+          balance = parseFloat(val);
+          return;
+        }
+      }
+
+      // 3. ከ LELA bet currentUser / user object ውስጥ ካለ ማንበብ
+      const userObjKeys = ['lela_current_user', 'currentUser', 'lelaUser', 'user'];
+      for (const uKey of userObjKeys) {
+        try {
+          const raw = localStorage.getItem(uKey);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.balance !== 'undefined') {
+              balance = parseFloat(parsed.balance) || 0;
+              return;
+            }
+          }
+        } catch (e) {}
+      }
+
+      balance = 0;
+    }
+
+    // ባላንስ ሲቀየር (ሲወራረድ ወይም ሲያሸንፍ) ወደ LELA bet መላክና ማስቀመጥ
+    function syncBalanceToLelaBet(newAmount) {
+      balance = Math.max(0, Number(newAmount.toFixed(2)));
+      updateBalanceUI();
+
+      // 1. በሁሉም የ LELA bet localStorage ቁልፎች ላይ ማስቀመጥ
+      for (const key of BALANCE_KEYS) {
+        if (localStorage.getItem(key) !== null) {
+          localStorage.setItem(key, balance.toString());
+        }
+      }
+      localStorage.setItem('lela_balance', balance.toString());
+
+      // በ user object ውስጥም ካለ ማደስ
+      const userObjKeys = ['lela_current_user', 'currentUser', 'lelaUser', 'user'];
+      for (const uKey of userObjKeys) {
+        try {
+          const raw = localStorage.getItem(uKey);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed.balance !== 'undefined') {
+              parsed.balance = balance;
+              localStorage.setItem(uKey, JSON.stringify(parsed));
+            }
+          }
+        } catch (e) {}
+      }
+
+      // 2. ጨዋታው በ iframe ውስጥ ከተከፈተ ለዋናው LELA bet ገጽ መልእክት መላክ
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage(
+          {
+            type: 'UPDATE_PARENT_BALANCE',
+            balance: balance,
+            source: 'fast-keno'
+          },
+          '*'
+        );
+      }
+    }
+
+    // ከ LELA bet ዋና ገጽ የሚላክ የባላንስ ማስተካከያ መልእክት መቀበል
+    window.addEventListener('message', function (event) {
+      const data = event.data;
+      if (!data) return;
+      if (data.type === 'SYNC_BALANCE' || data.type === 'SET_BALANCE') {
+        if (typeof data.balance !== 'undefined' && !isNaN(parseFloat(data.balance))) {
+          balance = parseFloat(data.balance);
+          updateBalanceUI();
+        }
+      }
+    });
+
+    // በሌላ ታብ ወይም በዋናው ገጽ ባላንስ ከተቀየረ ወዲያውኑ ማደስ
+    window.addEventListener('storage', function () {
+      readBalanceFromLelaBet();
+      updateBalanceUI();
+    });
+
+    // ገጹ ሲከፈት ከ LELA bet ባላንስ መጠየቅ
+    function requestParentBalance() {
+      readBalanceFromLelaBet();
+      updateBalanceUI();
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'GET_BALANCE', source: 'fast-keno' }, '*');
+      }
+    }
+
+    // =========================================================================
+    // የ Fast Keno ዋና ሎጂክ
+    // =========================================================================
+    let stake = 2;
+    let roundId = 891655213;
+    let timeLeft = 50;
+    let isDrawing = false;
+    let soundOn = true;
+    let activeTab = 'game';
+
+    let selectedNums = [];
+    let drawnNums = [];
+    let myTickets = [];
+    let liveFeedTickets = [];
+    let pastResults = [];
+    let freqMap = {};
+
+    const hotNumbers = new Set([14, 15, 22, 33, 35, 36, 48, 56, 57, 58, 73, 74]);
+    const coldNumbers = new Set([4, 19, 27, 41, 62, 75]);
+
+    for (let i = 1; i <= 80; i++) {
+      freqMap[i] = hotNumbers.has(i) ? 22 : coldNumbers.has(i) ? 6 : 13;
+    }
+
+    const paytable = {
+      1: { 1: 3.5 },
+      2: { 1: 1, 2: 9 },
+      3: { 2: 2, 3: 25 },
+      4: { 2: 1.5, 3: 7, 4: 75 },
+      5: { 3: 3, 4: 18, 5: 250 },
+      6: { 3: 2, 4: 8, 5: 60, 6: 600 },
+      7: { 3: 1.5, 4: 5, 5: 25, 6: 180, 7: 1500 },
+      8: { 4: 3, 5: 12, 6: 75, 7: 500, 8: 3000 },
+      9: { 4: 2, 5: 8, 6: 35, 7: 200, 8: 1200, 9: 5000 },
+      10: { 5: 5, 6: 20, 7: 100, 8: 500, 9: 2500, 10: 10000 }
+    };
+
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq = 600, dur = 0.06) {
+      if (!soundOn) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.frequency.value = freq;
+        g.gain.setValueAtTime(0.07, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').innerText = soundOn ? '🔊' : '🔇';
+    }
+
+    function showNotice(msg) {
+      document.getElementById('noticeText').innerText = msg;
+      document.getElementById('noticeModal').style.display = 'flex';
+    }
+
+    function closeNotice() {
+      document.getElementById('noticeModal').style.display = 'none';
+    }
+
+    function buildGrid() {
+      const grid = document.getElementById('kenoGrid');
+      grid.innerHTML = '';
+      for (let i = 1; i <= 80; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'k-cell';
+        cell.id = 'c-' + i;
+        cell.innerText = i;
+
+        if (hotNumbers.has(i)) {
+          const d = document.createElement('span');
+          d.className = 'hot-dot';
+          cell.appendChild(d);
+        } else if (coldNumbers.has(i)) {
+          const d = document.createElement('span');
+          d.className = 'cold-dot';
+          cell.appendChild(d);
+        }
+
+        cell.onclick = () => toggleNumber(i);
+        grid.appendChild(cell);
+      }
+    }
+
+    function toggleNumber(n) {
+      if (isDrawing) return;
+      const idx = selectedNums.indexOf(n);
+      if (idx > -1) {
+        selectedNums.splice(idx, 1);
+        playTone(420, 0.04);
+      } else {
+        if (selectedNums.length >= 10) return;
+        selectedNums.push(n);
+        playTone(680, 0.05);
+      }
+      refreshBoard();
+    }
+
+    function refreshBoard() {
+      for (let i = 1; i <= 80; i++) {
+        const el = document.getElementById('c-' + i);
+        if (el) el.classList.toggle('selected', selectedNums.includes(i));
+      }
+      document.getElementById('selCountBall').innerText = selectedNums.length;
+    }
+
+    function adjustBet(delta) {
+      if (isDrawing) return;
+      stake = Math.max(2, Math.min(1500, stake + delta));
+      document.getElementById('stakeEl').innerText = stake;
+    }
+
+    function multiplyBet() {
+      if (isDrawing) return;
+      stake = Math.min(1500, stake * 2);
+      document.getElementById('stakeEl').innerText = stake;
+    }
+
+    function maxBet() {
+      if (isDrawing) return;
+      stake = balance >= 2 ? Math.min(1500, Math.floor(balance)) : 2;
+      document.getElementById('stakeEl').innerText = stake;
+    }
+
+    function generateFakeUsersFeed() {
+      const suffixes = ['k', '6', '7', '4', '0', '5', '8', '9', 'r', 'u', '3', '2', 'f', 'n', 's', 'h', '1'];
+      const stakes = [2, 3, 4, 5, 6, 7.5, 10, 40, 100, 150, 200, 300, 500, 700, 1000, 1500];
+      liveFeedTickets = [];
+
+      for (let i = 0; i < 14; i++) {
+        const suf = suffixes[i % suffixes.length];
+        const count = Math.floor(Math.random() * 6) + 2;
+        const nums = [];
+        while (nums.length < count) {
+          const r = Math.floor(Math.random() * 80) + 1;
+          if (!nums.includes(r)) nums.push(r);
+        }
+        nums.sort((a, b) => a - b);
+
+        liveFeedTickets.push({
+          user: `u***${suf}`,
+          nums: nums,
+          stake: stakes[Math.floor(Math.random() * stakes.length)],
+          status: 'Waiting',
+          win: 0,
+          isMine: false
+        });
+      }
+    }
+
+    // መወራረድ (ሲበላ / ሲወራረድ ከ LELA bet ባላንስ ይቀንሳል)
+    function placeBet() {
+      if (isDrawing) return;
+      if (selectedNums.length === 0) {
+        showNotice('CHOOSE 1 TO 10 NUMBERS FIRST.');
+        return;
+      }
+      if (balance < stake) {
+        showNotice('INSUFFICIENT FUNDS.');
+        return;
+      }
+
+      // ባላንሱን መቀነስና ወደ LELA bet ማስተላለፍ
+      syncBalanceToLelaBet(balance - stake);
+      playTone(850, 0.08);
+
+      const ticket = {
+        user: 'u***you',
+        roundId: roundId,
+        nums: [...selectedNums].sort((a, b) => a - b),
+        stake: stake,
+        status: 'Waiting',
+        win: 0,
+        isMine: true
+      };
+
+      myTickets.unshift(ticket);
+      liveFeedTickets.unshift(ticket);
+
+      document.getElementById('myTicketsCount').innerText = myTickets.length;
+      const totalStaked = myTickets.reduce((s, t) => s + t.stake, 0);
+      document.getElementById('myBetsTotal').innerText = totalStaked;
+
+      selectedNums = [];
+      refreshBoard();
+      renderFeed();
+    }
+
+    function updateBalanceUI() {
+      const formatted = Number.isInteger(balance) ? balance : balance.toFixed(2);
+      document.getElementById('balanceEl').innerText = `${formatted} ETB`;
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.b-tab').forEach(el => el.classList.remove('active'));
+      const tabEl = document.getElementById('tab-' + tab);
+      if (tabEl) tabEl.classList.add('active');
+      renderFeed();
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('feedContainer');
+
+      if (activeTab === 'game') {
+        container.innerHTML = liveFeedTickets
+          .map(t => {
+            const ballsHtml = t.nums
+              .map(n => {
+                const isHit = drawnNums.includes(n);
+                return `<div class="u-ball ${isHit ? 'hit' : ''}">${n}</div>`;
+              })
+              .join('');
+
+            const statusHtml =
+              t.status === 'Won'
+                ? `<span class="u-won">${t.win}</span>`
+                : `<span class="u-waiting">Waiting</span>`;
+
+            return `
+              <div class="user-bet-card">
+                <div class="user-name-row">
+                  <span>${t.user}</span>
+                </div>
+                <div class="user-balls-row">${ballsHtml}</div>
+                <div class="user-bottom-row">
+                  <span class="u-stake">Bet ${t.stake}</span>
+                  ${statusHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      } else if (activeTab === 'history') {
+        if (myTickets.length === 0) {
+          container.innerHTML = `<div style="text-align:center; color:#6b7280; font-size:12px; padding:16px;">No personal tickets yet</div>`;
+          return;
+        }
+        container.innerHTML = myTickets
+          .map(t => {
+            const ballsHtml = t.nums.map(n => `<div class="u-ball hit">${n}</div>`).join('');
+            return `
+              <div class="user-bet-card">
+                <div class="user-name-row"><span>Round #${t.roundId}</span></div>
+                <div class="user-balls-row">${ballsHtml}</div>
+                <div class="user-bottom-row">
+                  <span class="u-stake">Bet ${t.stake} ETB</span>
+                  <span class="${t.status === 'Won' ? 'u-won' : 'u-waiting'}">${t.status === 'Won' ? 'Won ' + t.win + ' ETB' : t.status}</span>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      } else if (activeTab === 'results') {
+        if (pastResults.length === 0) {
+          container.innerHTML = `<div style="text-align:center; color:#6b7280; font-size:12px; padding:16px;">Results appear after draw completes</div>`;
+          return;
+        }
+        container.innerHTML = pastResults
+          .map(
+            r => `
+            <div class="user-bet-card">
+              <div class="user-name-row"><span>ID: ${r.id}</span><span>20 Balls</span></div>
+              <div class="user-balls-row">
+                ${r.balls.map(b => `<div class="mini-drawn-ball">${b}</div>`).join('')}
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      } else if (activeTab === 'stats') {
+        const sorted = Object.entries(freqMap).sort((a, b) => b[1] - a[1]);
+        const hot = sorted.slice(0, 10);
+        const cold = sorted.slice(-10).reverse();
+
+        container.innerHTML = `
+          <div class="user-bet-card">
+            <div class="user-name-row"><span style="color:#ef4444;">🔥 HOT NUMBERS</span></div>
+            <div class="user-balls-row">
+              ${hot.map(([n]) => `<div class="u-ball" style="border:1px solid #ef4444;">${n}</div>`).join('')}
+            </div>
+          </div>
+          <div class="user-bet-card">
+            <div class="user-name-row"><span style="color:#38bdf8;">❄️ COLD NUMBERS</span></div>
+            <div class="user-balls-row">
+              ${cold.map(([n]) => `<div class="u-ball" style="border:1px solid #38bdf8;">${n}</div>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function generate20Balls() {
+      const pool = Array.from({ length: 80 }, (_, i) => i + 1);
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, 20);
+    }
+
+    setInterval(() => {
+      if (isDrawing) return;
+
+      timeLeft--;
+      const timerEl = document.getElementById('timerEl');
+      timerEl.innerText = `00:${timeLeft < 10 ? '0' + timeLeft : timeLeft}`;
+
+      if (timeLeft > 4 && Math.random() > 0.45) {
+        const currentAll = Number(document.getElementById('allBetsCount').innerText);
+        document.getElementById('allBetsCount').innerText = currentAll + Math.floor(Math.random() * 5) + 1;
+      }
+
+      if (timeLeft <= 0) {
+        startCenterPopDraw();
+      }
+    }, 1000);
+
+    // ከመሃል ቡልቅ እያለ አንድ በአንድ የሚወጣ የ20 ኳሶች እጣ
+    function startCenterPopDraw() {
+      isDrawing = true;
+      drawnNums = [];
+      document.getElementById('betBtn').disabled = true;
+      document.getElementById('timerEl').innerText = '00:00';
+
+      document.getElementById('chooseBox').style.display = 'none';
+      document.getElementById('waterGlow').style.display = 'block';
+
+      const drawStage = document.getElementById('drawStage');
+      const centerBall = document.getElementById('centerBall');
+      const strip = document.getElementById('drawnStrip');
+
+      strip.innerHTML = '';
+      centerBall.innerText = '';
+      drawStage.style.display = 'flex';
+
+      const twenty = generate20Balls();
+      let step = 0;
+
+      const popInterval = setInterval(() => {
+        if (step >= 20) {
+          clearInterval(popInterval);
+          endDrawCycle(twenty);
+          return;
+        }
+
+        const num = twenty[step];
+        drawnNums.push(num);
+        freqMap[num]++;
+
+        const cell = document.getElementById('c-' + num);
+        if (cell) cell.classList.add('drawn');
+
+        const stepStr = step + 1 < 10 ? '0' + (step + 1) : step + 1;
+        document.getElementById('drawCountEl').innerText = `${stepStr} / 20`;
+
+        centerBall.innerText = num;
+        centerBall.className = 'center-pop-ball';
+        void centerBall.offsetWidth;
+        centerBall.classList.add('bulge-anim');
+
+        const mini = document.createElement('div');
+        mini.className = 'mini-drawn-ball';
+        mini.innerText = num;
+        strip.appendChild(mini);
+
+        playTone(620, 0.07);
+        if (activeTab === 'game') renderFeed();
+
+        step++;
+      }, 800);
+    }
+
+    // እጣው ሲያልቅ (ሲያሸንፍ LELA bet ባላንስ ላይ ይጨምራል)
+    function endDrawCycle(twenty) {
+      let totalWonThisRound = 0;
+
+      liveFeedTickets.forEach(t => {
+        const hits = t.nums.filter(n => twenty.includes(n)).length;
+        const mult = (paytable[t.nums.length] && paytable[t.nums.length][hits]) || 0;
+        if (mult > 0) {
+          t.status = 'Won';
+          t.win = Number((t.stake * mult).toFixed(2));
+          if (t.isMine) {
+            totalWonThisRound += t.win;
+          }
+        }
+      });
+
+      if (totalWonThisRound > 0) {
+        syncBalanceToLelaBet(balance + totalWonThisRound);
+        playTone(980, 0.18);
+      }
+
+      pastResults.unshift({ id: roundId, balls: [...twenty] });
+      if (pastResults.length > 10) pastResults.pop();
+
+      renderFeed();
+
+      setTimeout(() => {
+        drawnNums = [];
+        for (let i = 1; i <= 80; i++) {
+          const el = document.getElementById('c-' + i);
+          if (el) el.classList.remove('drawn');
+        }
+        refreshBoard();
+
+        roundId++;
+        document.getElementById('roundIdEl').innerText = `ID: ${roundId}`;
+        document.getElementById('drawCountEl').innerText = '00 / 20';
+
+        document.getElementById('drawStage').style.display = 'none';
+        document.getElementById('waterGlow').style.display = 'none';
+        document.getElementById('chooseBox').style.display = 'flex';
+
+        generateFakeUsersFeed();
+        if (activeTab === 'game') renderFeed();
+
+        timeLeft = 50;
+        document.getElementById('timerEl').innerText = '00:50';
+        document.getElementById('betBtn').disabled = false;
+        isDrawing = false;
+      }, 3500);
+    }
+
+    // ወደ LELA bet መመለሻ
+    function goBack() {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'CLOSE_GAME', source: 'fast-keno' }, '*');
+      } else {
+        window.location.href = MAIN_SITE_URL;
+      }
+    }
+
+    // መነሻ
+    requestParentBalance();
+    buildGrid();
+    generateFakeUsersFeed();
+    renderFeed();
+  </script>
+</body>
+</html>
